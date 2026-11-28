@@ -3,6 +3,7 @@ import re
 import uuid
 
 import mkdocs.plugins
+from mkdocs.exceptions import PluginError
 from mkdocs.structure.files import File
 
 try:
@@ -86,6 +87,13 @@ class DocslabPlugin(mkdocs.plugins.BasePlugin):
                 elif a.startswith('runEnv='):
                     runEnv = a[len('runEnv=') :]
                     docslab_div += f' data-runenv="{runEnv}"'
+                elif a.startswith('layout='):
+                    layout = a[len('layout=') :]
+                    if layout not in ['stack', 'tabs']:
+                        raise PluginError(
+                            f'unknown docslab layout in {page.file.src_path}: {layout}'
+                        )
+                    docslab_div += f' data-layout="{layout}"'
             docslab_div += '>'
             html = (
                 html[:start_pre]
