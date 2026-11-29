@@ -14,6 +14,7 @@ function Main({
     destpath,
     exampleCode,
     hardshare,
+    layout,
     noPrelude,
     readOnly,
     repoScript,
@@ -29,9 +30,11 @@ function Main({
         if (mainDiv.current === null) {
             return;
         }
+        const root = mainDiv.current;
+        let cancelled = false;
 
         import('docslab').then((docslab) => {
-            if (mainDiv.current === null) {
+            if (cancelled || mainDiv.current === null) {
                 return;
             }
 
@@ -65,6 +68,9 @@ function Main({
             if (urlfile) {
                 coderi.urlfile = urlfile;
             }
+            if (layout) {
+                coderi.layout = layout;
+            }
 
             if (exampleCode) {
                 coderi.exampleCode = exampleCode;
@@ -89,7 +95,17 @@ function Main({
         });
 
         return () => {
-            mainDiv.current?.replaceChildren();
+            cancelled = true;
+            if (document.fullscreenElement === root) {
+		document.exitFullscreen().catch((err) => {
+                    console.log(err);
+                });
+            }
+            root.replaceChildren();
+            root.className = 'docslab';
+            for (const key of Object.keys(root.dataset)) {
+                delete root.dataset[key];
+            }
         };
     }, [
         children,
@@ -98,6 +114,7 @@ function Main({
         destpath,
         exampleCode,
         hardshare,
+        layout,
         noPrelude,
         readOnly,
         repoScript,
@@ -106,7 +123,7 @@ function Main({
         urlfile,
     ]);
 
-    return <div ref={mainDiv}></div>;
+    return <div ref={mainDiv} className="docslab"></div>;
 }
 
 export function DocslabCodeBlock(props: DocslabCodeBlockProps): JSX.Element {

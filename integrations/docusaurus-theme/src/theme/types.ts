@@ -4,6 +4,7 @@ import type { PreludeMapBase } from 'docslab';
 export interface CodeBlockSwitchProps extends Props {
     readonly docslab?: boolean;
     readonly hardshare?: string;
+    readonly layout?: 'stack' | 'tabs';
     readonly readOnly?: boolean;
     readonly runEnv?: 'py' | 'ssh';
 }

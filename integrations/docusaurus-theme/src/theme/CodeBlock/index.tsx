@@ -5,6 +5,7 @@ import type { CodeBlockSwitchProps, DocslabCodeBlockProps } from '../types';
 
 interface Meta {
     hardshare: string;
+    layout?: 'stack' | 'tabs';
     readOnly?: boolean;
     runEnv?: 'ssh' | 'py';
 }
@@ -42,6 +43,13 @@ function parseMetastring(metastring: string): Meta | null {
                     meta.runEnv = runEnv;
                 } else {
                     console.warn(`ignoring unknown runEnv: ${runEnv}`);
+                }
+            } else if (part.startsWith('layout')) {
+                const layout = parseKV('layout', part);
+                if (layout === 'stack' || layout === 'tabs') {
+                    meta.layout = layout;
+                } else {
+                    console.warn(`ignoring unknown layout: ${layout}`);
                 }
             }
         }
