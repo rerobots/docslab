@@ -41,7 +41,7 @@ function parseMetastring(metastring: string): Meta | null {
                 if (runEnv === 'ssh' || runEnv === 'py') {
                     meta.runEnv = runEnv;
                 } else {
-                    console.warn(`ignorning unknown runEnv: ${runEnv}`);
+                    console.warn(`ignoring unknown runEnv: ${runEnv}`);
                 }
             }
         }
