@@ -97,7 +97,7 @@ function Main({
         return () => {
             cancelled = true;
             if (document.fullscreenElement === root) {
-		document.exitFullscreen().catch((err) => {
+                document.exitFullscreen().catch((err) => {
                     console.log(err);
                 });
             }
