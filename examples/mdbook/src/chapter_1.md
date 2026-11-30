@@ -21,6 +21,17 @@ void loop()
 }
 ```
 
+For a layout with tabs, instead of the default stacked components, use
+`layout: tabs` in the prelude; for example,
+
+```py docslab
+# hardshare: test/test
+# runEnv: py
+# layout: tabs
+# ---
+print("hola")
+```
+
 
 ## References
 
